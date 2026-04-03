@@ -35,7 +35,7 @@ target-version = "py313"
 [lint]
 
 select = ["A", "B", "E", "F", "FBT", "N", "RUF", "PD", "NPY", "ICN", "DJ"]
-ignore = []
+ignore = ['N803', 'N806',]
 
 [format]
 
