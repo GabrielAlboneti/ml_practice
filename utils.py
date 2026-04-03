@@ -2,7 +2,13 @@ import random
 
 import numpy as np
 import pandas as pd
-from sklearn.metrics import f1_score, precision_score, recall_score
+from sklearn.metrics import (
+   ConfusionMatrixDisplay,
+   confusion_matrix,
+   f1_score,
+   precision_score,
+   recall_score,
+)
 
 
 def choose_random_value(dataset: pd.DataFrame, percentage: int = 10):
@@ -39,9 +45,16 @@ def calculates_scores(y_true, y_pred) -> dict[str, float]:
 
 def prints_scores(scores: dict[str, float], model_name: str) -> None:
 
-   print(f"Precision Score for {model_name}: {scores['precision']}")
-   print(f"Recall Score for {model_name}: {scores['recall']}")
-   print(f"F1 Score for {model_name}: {scores['f1']}")
+   print(f"Precision Score for {model_name}: {scores['precision']:.2f}")
+   print(f"Recall Score for {model_name}: {scores['recall']:.2f}")
+   print(f"F1 Score for {model_name}: {scores['f1']:.2f}")
+
+
+def creates_conf_matrix(y_true, y_test, *, labels=None) -> ConfusionMatrixDisplay:
+   conf_matrix = confusion_matrix(y_true, y_test, labels=labels)
+   conf_display = ConfusionMatrixDisplay(conf_matrix, display_labels=labels)
+
+   return conf_display
 
 
 def _my_load_iris() -> pd.DataFrame:

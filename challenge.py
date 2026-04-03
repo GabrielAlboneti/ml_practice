@@ -67,7 +67,7 @@ class DifficultyManager:
          dataset.iloc[line, column] = np.nan
       return dataset
 
-   def settings(self, missing_data: bool):
+   def settings(self, *, missing_data: bool):
       if missing_data:
          missing_df = self._add_missing_values()
          self._save_dataset(missing_df)
